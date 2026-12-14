@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d603b">
+  <title>Sistem Qurban Masjid Jami' Al Anwar</title>
+  <link rel="icon" type="image/png" href="/assets/LogoMasjid1.png">
+  <link rel="preload" as="image" href="/assets/loading-screen-alanwar.png">
+  <link rel="stylesheet" href="/css/app.css?v=49">
+  <script src="/vendor/gsap.min.js"></script>
+  <script src="/vendor/ScrollTrigger.min.js"></script>
+  <script src="/js/app.js?v=41" defer></script>
+</head>
+<body>
+  <div id="opening-splash" class="opening-splash hero" role="dialog" aria-label="Pembuka Sistem Qurban" aria-modal="true">
+    <img class="opening-artwork hero-right" src="/assets/loading-screen-alanwar.png" alt="" aria-hidden="true">
+    <div class="opening-copy hero-left">
+      <img class="opening-logo" src="/assets/LogoMasjid1.png" alt="">
+      <p class="opening-eyebrow">PANITIA QURBAN</p>
+      <h1 class="opening-title">Sistem Qurban<br>Masjid Jami'<br>Al Anwar</h1>
+      <p class="opening-description">Pendataan sapi, kambing, dan domba qurban dengan rapi dan transparan.</p>
+    </div>
+  </div>
+
+  <main class="page">
+    <header class="brand">
+      <div class="brand-identity">
+        <img class="brand-logo" src="/assets/LogoMasjid1.png" alt="Logo Masjid Jami' Al Anwar">
+        <div class="brand-copy">
+          <p class="eyebrow">PANITIA QURBAN</p>
+          <h1>
+            <span class="brand-name-line">Masjid Jami'</span>
+            <span class="brand-name-line">Al Anwar</span>
+            <span class="brand-nav-name">
+              <span class="brand-nav-title">Sistem Qurban</span>
+              <span class="brand-nav-subtitle">Masjid Jami' Al Anwar</span>
+            </span>
+          </h1>
+          <p class="subtitle">Sistem pengelolaan qurban</p>
+        </div>
+      </div>
+      <nav id="app-nav" class="app-nav" aria-label="Menu utama">
+        <div class="app-nav-links">
+          <button class="app-nav-item" type="button" data-panel="dashboard-panel">Dashboard</button>
+          <button class="app-nav-item" type="button" data-panel="registration-panel">Scan</button>
+          <button class="app-nav-item" type="button" data-panel="card-panel">Cetak Kartu</button>
+          <button class="app-nav-item" type="button" data-panel="list-panel">Daftar Qurban</button>
+          <button class="app-nav-item" type="button" data-panel="backup-panel">Backup</button>
+        </div>
+      </nav>
+      <div class="header-actions">
+        <div id="account-area" class="account-area" hidden>
+        <details id="profile-menu" class="profile-menu">
+          <summary class="profile-trigger" aria-label="Profil dan keamanan" title="Profil dan keamanan">
+            <img id="profile-trigger-photo" class="profile-trigger-photo" alt="" hidden>
+            <svg id="profile-trigger-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="8" r="3.5"/>
+              <path d="M4.8 20a7.2 7.2 0 0 1 14.4 0"/>
+            </svg>
+          </summary>
+          <div class="profile-panel">
+            <div id="profile-notice" class="notice" role="status" aria-live="polite" hidden></div>
+            <section id="profile-view" class="profile-view">
+              <div class="profile-identity">
+                <div class="profile-avatar">
+                  <img id="profile-avatar-photo" alt="" hidden>
+                  <svg id="profile-avatar-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="8" r="3.5"/>
+                    <path d="M4.8 20a7.2 7.2 0 0 1 14.4 0"/>
+                  </svg>
+                </div>
+                <div class="profile-panel-heading">
+                  <p class="eyebrow">AKUN PANITIA</p>
+                  <h2 id="profile-account-name"></h2>
+                  <p class="profile-account">Masjid Jami' Al Anwar</p>
+                </div>
+              </div>
+              <div class="profile-photo-actions">
+                <button id="profile-photo-button" class="button button-secondary" type="button">Tambah foto</button>
+                <button id="profile-photo-remove" class="button button-quiet" type="button" hidden>Hapus foto</button>
+                <input id="profile-photo-input" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+              </div>
+              <p class="profile-photo-hint">JPG, PNG, atau WebP. Maksimal 5 MB; foto tersimpan di browser ini.</p>
+              <button id="open-password-view" class="button button-quiet profile-security-button" type="button">
+                Ganti kata sandi
+              </button>
+              <div class="profile-action-row">
+                <button id="theme-toggle" class="profile-action-icon" type="button" aria-label="Mode gelap"
+                  aria-pressed="false" title="Aktifkan mode gelap">
+                  <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="4"/>
+                    <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>
+                  </svg>
+                  <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M20.2 15.2A8.5 8.5 0 0 1 8.8 3.8 8.6 8.6 0 1 0 20.2 15.2Z"/>
+                  </svg>
+                </button>
+                <button id="profile-logout-button" class="profile-action-icon profile-logout-icon" type="button" aria-label="Keluar" title="Keluar">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M10 4H5v16h5M14 8l4 4-4 4M8 12h10"/>
+                  </svg>
+                </button>
+              </div>
+            </section>
+            <section id="profile-password-view" class="profile-password-view" aria-labelledby="profile-password-title" hidden>
+              <button id="profile-back-button" class="profile-back-button" type="button">Kembali ke profil</button>
+              <h2 id="profile-password-title">Ganti kata sandi</h2>
+            <form id="password-form" class="password-form">
+              <label for="current-password">Kata sandi saat ini</label>
+              <div class="password-field">
+                <input id="current-password" name="currentPassword" type="password"
+                  autocomplete="current-password" required>
+                <button class="password-toggle" type="button" data-password-toggle="current-password"
+                  aria-label="Tampilkan kata sandi saat ini" aria-pressed="false">
+                  <svg class="eye-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M2.5 12s3.5-5.5 9.5-5.5 9.5 5.5 9.5 5.5-3.5 5.5-9.5 5.5S2.5 12 2.5 12Z"/>
+                    <circle cx="12" cy="12" r="2.5"/>
+                  </svg>
+                </button>
+              </div>
+              <label for="new-password">Kata sandi baru</label>
+              <div class="password-field">
+                <input id="new-password" name="newPassword" type="password" minlength="12" maxlength="72"
+                  autocomplete="new-password" required>
+                <button class="password-toggle" type="button" data-password-toggle="new-password"
+                  aria-label="Tampilkan kata sandi baru" aria-pressed="false">
+                  <svg class="eye-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M2.5 12s3.5-5.5 9.5-5.5 9.5 5.5 9.5 5.5S2.5 12 12 12s9.5 5.5 9.5 5.5S2.5 17.5 12 17.5s9.5-5.5 9.5-5.5Z"/>
+                    <circle cx="12" cy="12" r="2.5"/>
+                  </svg>
+                </button>
+              </div>
+              <p class="field-hint">Gunakan sedikitnya 12 karakter.</p>
+              <button class="button button-primary" type="submit">Simpan kata sandi</button>
+            </form>
+            </section>
+          </div>
+        </details>
+      </div>
+      <button id="nav-toggle" class="nav-toggle" type="button" aria-label="Buka menu navigasi"
+        aria-expanded="false" aria-controls="app-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+      </button>
+      </div>
+    </header>
+
+    <section id="auth-card" class="card auth-card" aria-labelledby="form-title">
+      <div class="card-heading">
+        <div>
+          <p id="form-eyebrow" class="eyebrow">AKSES PANITIA</p>
+          <h2 id="form-title">Memeriksa aplikasi...</h2>
+        </div>
+      </div>
+      <p id="form-description" class="muted">Mohon tunggu sebentar.</p>
+
+      <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+
+      <form id="auth-form" autocomplete="on" hidden>
+        <label for="username">Nama pengguna</label>
+        <input id="username" name="username" type="text" minlength="3" maxlength="32"
+          autocomplete="username" placeholder="Masukkan nama Anda" required>
+
+        <label for="password">Kata sandi</label>
+        <div class="password-field">
+          <input id="password" name="password" type="password" minlength="12" maxlength="72"
+            autocomplete="current-password" placeholder="Masukkan sandi Anda" required>
+          <button class="password-toggle" type="button" data-password-toggle="password"
+            aria-label="Tampilkan kata sandi" aria-pressed="false">
+            <svg class="eye-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M2.5 12s3.5-5.5 9.5-5.5 9.5 5.5 9.5 5.5-3.5 5.5-9.5 5.5S2.5 12 2.5 12Z"/>
+              <circle cx="12" cy="12" r="2.5"/>
+            </svg>
+          </button>
+        </div>
+        <p id="password-hint" class="field-hint">Gunakan sedikitnya 12 karakter.</p>
+
+        <button id="submit-button" class="button button-primary" type="submit">Masuk</button>
+      </form>
+
+    </section>
+
+    <section id="main-app" hidden>
+      <section id="backup-panel" class="card app-card" aria-labelledby="backup-title" hidden>
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">KEAMANAN DATA</p>
+            <h2 id="backup-title">Backup dan Pemulihan</h2>
+          </div>
+        </div>
+        <p class="muted">
+          Backup otomatis dijalankan setiap 30 menit. Backup disimpan di folder <strong>backups</strong>.
+        </p>
+        <div id="backup-notice" class="notice" role="status" aria-live="polite" hidden></div>
+        <button id="backup-manual-button" class="button button-primary backup-main-button" type="button">
+          Buat Backup Manual Sekarang
+        </button>
+        <p id="backup-directory" class="muted"></p>
+        <div class="table-wrap">
+          <table class="qurban-table">
+            <thead>
+              <tr>
+                <th>Nama file</th>
+                <th>Ukuran</th>
+                <th>Waktu</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="backup-list-body"></tbody>
+          </table>
+        </div>
+        <p id="backup-empty" class="muted list-empty" hidden>Belum ada backup.</p>
+        <div class="restore-help">
+          <h3>Cara memulihkan data</h3>
+          <ol>
+            <li>Jangan tutup aplikasi saat proses pemulihan berlangsung.</li>
+            <li>Pilih <strong>Pulihkan</strong> pada file backup yang diinginkan.</li>
+            <li>Konfirmasi pemulihan. Aplikasi akan restart dan memakai file backup tersebut.</li>
+            <li>Jangan hapus folder <strong>backups</strong> atau <strong>data</strong>.</li>
+          </ol>
+        </div>
+      </section>
+
+      <section id="dashboard-panel" class="card app-card" aria-labelledby="dashboard-title" hidden>
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">RINGKASAN</p>
+            <h2 id="dashboard-title">Dashboard Qurban</h2>
+          </div>
+          <select id="dashboard-year" class="year-filter" aria-label="Filter tahun dashboard"></select>
+        </div>
+        <div id="dashboard-notice" class="notice" role="status" aria-live="polite" hidden></div>
+        <div class="stat-grid">
+          <article class="stat-card">
+            <span class="stat-icon" aria-hidden="true">
+              <span class="stat-animal-badge">K</span>
+            </span>
+            <div class="stat-card-content"><span>Kambing</span><strong id="stat-kambing">0</strong></div>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon" aria-hidden="true">
+              <span class="stat-animal-badge">S</span>
+            </span>
+            <div class="stat-card-content"><span>Sapi</span><strong id="stat-sapi">0</strong></div>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32">
+                <circle cx="16" cy="16" r="12"/>
+                <path d="M19.5 10.5h-5a3 3 0 0 0 0 6h3a3 3 0 0 1 0 6h-5m3-14v16m-7-8H7"/>
+              </svg>
+            </span>
+            <div class="stat-card-content"><span>Total uang potong</span><strong id="stat-fee">Rp 0</strong></div>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32">
+                <circle cx="16" cy="16" r="12"/>
+                <path d="m10 16 4 4 8-9"/>
+              </svg>
+            </span>
+            <div class="stat-card-content"><span>Sudah ambil</span><strong id="stat-collected">0</strong></div>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32">
+                <circle cx="16" cy="16" r="12"/>
+                <path d="M16 9v8l5 3M12 4h8"/>
+              </svg>
+            </span>
+            <div class="stat-card-content"><span>Belum ambil</span><strong id="stat-not-collected">0</strong></div>
+          </article>
+        </div>
+
+        <section class="requirements-card" aria-labelledby="requirements-title">
+          <h3 id="requirements-title">Syarat Qurban</h3>
+          <div id="requirements-content" class="requirements-content"></div>
+        </section>
+      </section>
+
+      <section id="card-panel" class="card app-card" aria-labelledby="card-title" hidden>
+        <div class="card-panel-intro">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">KARTU KOSONG</p>
+              <h2 id="card-title">Cetak Kartu Qurban</h2>
+            </div>
+            <span class="section-icon" aria-hidden="true">▤</span>
+          </div>
+          <p class="muted">Buat kode dan QR untuk dibawa pengurban. Data pendaftaran diisi saat kartu dipindai.</p>
+        </div>
+        <div class="card-workspace">
+          <div class="card-controls">
+            <div id="card-notice" class="notice" role="status" aria-live="polite" hidden></div>
+
+            <form id="card-form" class="card-form">
+              <div class="form-grid">
+                <div>
+                  <label for="card-type">Jenis hewan</label>
+                  <select id="card-type" name="type" required>
+                    <option value="kambing">Kambing</option>
+                    <option value="sapi">Sapi</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="card-year">Tahun qurban</label>
+                  <input id="card-year" name="year" type="number" min="2000" max="2200" required>
+                </div>
+                <div>
+                  <label for="card-quantity">Jumlah kartu</label>
+                  <input id="card-quantity" name="quantity" type="number" min="1" max="200" value="1" required>
+                </div>
+              </div>
+              <p class="field-hint">Nomor otomatis berlanjut. Maksimal 200 kartu per proses.</p>
+              <button id="create-cards-button" class="button button-primary" type="submit">Buat Kartu</button>
+            </form>
+
+            <section id="batch-result" class="batch-result" aria-live="polite" hidden>
+              <div class="result-heading">
+                <div>
+                  <h3 id="batch-message"></h3>
+                  <p id="batch-range" class="muted"></p>
+                </div>
+                <button id="print-batch-button" class="button button-secondary" type="button">Cetak Semua Kartu</button>
+              </div>
+              <ul id="batch-card-list" class="card-list"></ul>
+            </section>
+
+            <section class="reprint-section" aria-labelledby="reprint-title">
+              <h3 id="reprint-title">Cetak ulang satu kartu</h3>
+              <p class="muted">Masukkan kode dan tahun yang tertera pada kartu.</p>
+              <form id="reprint-form" class="reprint-form">
+                <div>
+                  <label for="reprint-code">Kode kartu</label>
+                  <input id="reprint-code" name="code" type="text" placeholder="Contoh: K001" maxlength="20" required>
+                </div>
+                <div>
+                  <label for="reprint-year">Tahun qurban</label>
+                  <input id="reprint-year" name="year" type="number" min="2000" max="2200" required>
+                </div>
+                <button id="reprint-button" class="button button-quiet" type="submit">Cari dan Cetak</button>
+              </form>
+            </section>
+          </div>
+
+          <section class="card-preview-panel" aria-labelledby="card-preview-title">
+            <div class="card-preview-heading">
+              <div>
+                <p class="eyebrow">LEMBAR A4</p>
+                <h3 id="card-preview-title">Pratinjau cetak</h3>
+              </div>
+            </div>
+            <div class="card-preview-frame">
+              <p id="card-preview-placeholder" class="card-preview-placeholder" aria-live="polite">
+                Buat kartu untuk melihat pratinjau halaman A4.
+              </p>
+              <div id="card-preview-sheet" class="card-preview-sheet" aria-label="Pratinjau halaman A4" hidden>
+                <div id="card-preview-grid" class="card-preview-grid"></div>
+              </div>
+            </div>
+            <div class="card-preview-controls">
+              <button id="card-preview-previous" class="button button-quiet" type="button" disabled>Sebelumnya</button>
+              <span id="card-preview-page" role="status" aria-live="polite">Halaman 0 dari 0</span>
+              <button id="card-preview-next" class="button button-quiet" type="button" disabled>Berikutnya</button>
+              <button id="card-preview-print" class="button button-secondary" type="button" disabled>Cetak Halaman Ini</button>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section id="list-panel" class="card app-card" aria-labelledby="list-title" hidden>
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">SEMUA DATA</p>
+            <h2 id="list-title">Daftar Qurban</h2>
+          </div>
+        </div>
+
+        <div class="list-toolbar">
+          <form id="list-filter-form" class="list-filters">
+            <div>
+              <label for="list-search">Cari kode, nama, atau telepon</label>
+              <input id="list-search" type="search" maxlength="100" placeholder="Contoh: K001 atau Ahmad">
+            </div>
+            <div>
+              <label for="list-type">Jenis</label>
+              <select id="list-type">
+                <option value="">Semua jenis</option>
+                <option value="kambing">Kambing</option>
+                <option value="sapi">Sapi</option>
+              </select>
+            </div>
+            <div>
+              <label for="list-status">Status ambil</label>
+              <select id="list-status">
+                <option value="">Semua status</option>
+                <option value="belum">Belum ambil</option>
+                <option value="sudah">Sudah ambil</option>
+                <option value="kosong">Kartu kosong</option>
+              </select>
+            </div>
+            <div>
+              <label for="list-year">Tahun</label>
+              <select id="list-year"><option value="">Semua tahun</option></select>
+            </div>
+          </form>
+          <div class="report-actions" aria-label="Unduh laporan">
+            <button id="download-pdf-button" class="button button-secondary" type="button">Unduh PDF</button>
+            <button id="download-excel-button" class="button button-quiet" type="button">Unduh Excel</button>
+          </div>
+        </div>
+
+        <div id="list-summary" class="list-summary" role="status" aria-live="polite">
+          <span class="list-summary-item"><span>Kartu</span><strong id="list-total-cards">0</strong></span>
+          <span class="list-summary-item"><span>Terdaftar</span><strong id="list-total-registered">0</strong></span>
+          <span class="list-summary-item"><span>Sudah ambil</span><strong id="list-total-collected">0</strong></span>
+          <span class="list-summary-item"><span>Belum ambil</span><strong id="list-total-pending">0</strong></span>
+          <span class="list-summary-item list-summary-fee"><span>Uang potong</span><strong id="list-total-fee">Rp 0</strong></span>
+        </div>
+
+        <div id="list-notice" class="notice" role="status" aria-live="polite" hidden></div>
+        <div class="table-wrap">
+          <table class="qurban-table">
+            <thead>
+              <tr>
+                <th>Kode</th>
+                <th>Jenis</th>
+                <th>Nama penerima</th>
+                <th>Pengurban</th>
+                <th>Telepon</th>
+                <th>Uang potong</th>
+                <th>Status</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="qurban-list-body"></tbody>
+          </table>
+        </div>
+        <p id="list-empty" class="muted list-empty" hidden>Tidak ada data yang cocok.</p>
+      </section>
+
+      <section id="registration-panel" class="card app-card" aria-labelledby="scan-title" hidden>
+        <div class="scan-panel-intro">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">PEMINDAIAN KARTU</p>
+              <h2 id="scan-title">Scan Kartu Qurban</h2>
+            </div>
+            <span class="section-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5M8 8h3v3H8zm5 5h3v3h-3z"/>
+              </svg>
+            </span>
+          </div>
+          <p class="muted">Pindai QR atau ketik kode kartu, lalu tekan Enter.</p>
+        </div>
+
+        <div class="scan-layout">
+          <form id="scan-form" class="scan-form" autocomplete="off">
+            <div>
+              <label for="scan-code">Kode kartu</label>
+              <input id="scan-code" name="code" type="text" maxlength="20" placeholder="Contoh: K001"
+                autocapitalize="characters" spellcheck="false" autofocus required>
+            </div>
+            <div>
+              <label for="scan-year">Tahun qurban</label>
+              <input id="scan-year" name="year" type="number" min="2000" max="2200" required>
+            </div>
+            <button id="scan-button" class="button button-primary" type="submit">Cari Kartu</button>
+          </form>
+
+          <div id="scan-notice" class="notice" role="status" aria-live="polite" hidden></div>
+
+          <div class="scan-output">
+            <p id="scan-empty-state" class="scan-empty-state">
+              Hasil pemindaian kartu akan tampil di area ini.
+            </p>
+
+            <section id="registration-view" class="registration-view" aria-labelledby="scan-card-code" hidden>
+              <div class="scan-result-heading">
+                <div>
+                  <p class="eyebrow">KARTU DITEMUKAN</p>
+                  <h3 id="scan-card-code"></h3>
+                  <p id="scan-card-type" class="muted"></p>
+                </div>
+                <span id="registration-state" class="state-badge"></span>
+              </div>
+              <dl id="registration-details" class="registration-details"></dl>
+              <h4 id="sacrificer-display-heading">Nama pengurban</h4>
+              <ol id="sacrificer-display" class="sacrificer-display"></ol>
+              <div id="collected-warning" class="collected-warning" role="alert" hidden>
+                <strong>SUDAH DIAMBIL</strong>
+                <span id="collected-time"></span>
+              </div>
+              <button id="collect-registration-button" class="button button-collect" type="button" hidden>
+                Tandai Sudah Diambil
+              </button>
+              <button id="edit-registration-button" class="button button-secondary" type="button">Edit Data</button>
+              <button id="delete-registration-button" class="button button-danger" type="button" hidden>
+                Hapus Data
+              </button>
+            </section>
+
+            <form id="registration-form" class="registration-form" hidden>
+              <input id="registration-code" name="code" type="hidden">
+              <input id="registration-year" name="year" type="hidden">
+              <input id="registration-id" name="registrationId" type="hidden">
+              <div class="form-section-title">
+                <h3 id="registration-form-title">Data Pendaftaran</h3>
+                <p id="registration-card-label" class="muted"></p>
+              </div>
+
+              <label for="recipient-name">Nama penerima</label>
+              <input id="recipient-name" name="recipientName" type="text" maxlength="120" autocomplete="name" required>
+
+              <label for="recipient-address">Alamat</label>
+              <textarea id="recipient-address" name="address" rows="2" maxlength="500" autocomplete="street-address"></textarea>
+
+              <label for="recipient-phone">Nomor telepon</label>
+              <input id="recipient-phone" name="phone" type="tel" maxlength="30" autocomplete="tel">
+
+              <div class="registration-fields">
+                <div>
+                  <label for="slaughter-fee">Uang potong</label>
+                  <input id="slaughter-fee" name="slaughterFee" type="text" inputmode="numeric" maxlength="18" value="Rp 0">
+                  <p class="field-hint">Otomatis diformat ke Rupiah.</p>
+                </div>
+                <div>
+                  <label for="meat-portions">Bagian daging</label>
+                  <input id="meat-portions" name="meatPortions" type="text" maxlength="100"
+                    placeholder="Contoh: 1 kantong atau 3 kg">
+                </div>
+              </div>
+
+              <div class="participants-section">
+                <div class="participants-heading">
+                  <div>
+                    <h4>Nama pengurban</h4>
+                    <p id="participant-counter" class="field-hint">Terisi 0/1</p>
+                  </div>
+                  <button id="add-sacrificer-button" class="small-button" type="button">+ Tambah nama</button>
+                </div>
+                <p id="participant-help" class="muted"></p>
+                <div id="sacrificer-fields"></div>
+              </div>
+
+              <div class="registration-actions">
+                <button id="save-registration-button" class="button button-primary" type="submit">Simpan Pendaftaran</button>
+                <button id="cancel-registration-button" class="button button-quiet" type="button">Batal</button>
+              </div>
+            </form>
+          </div>
+        </section>
+      </section>
+    </section>
+
+    <dialog id="delete-confirmation-dialog" class="delete-confirmation"
+      aria-labelledby="delete-confirmation-title"
+      aria-describedby="delete-confirmation-copy delete-confirmation-collected">
+      <h2 id="delete-confirmation-title">Hapus data pendaftaran?</h2>
+      <dl>
+        <dt>Kode kartu</dt>
+        <dd id="delete-confirmation-code"></dd>
+        <dt>Nama penerima</dt>
+        <dd id="delete-confirmation-name"></dd>
+      </dl>
+      <p id="delete-confirmation-collected" class="collected-warning" role="alert" hidden>
+        Data ini berstatus Sudah Ambil. Penghapusan juga menghapus catatan pengambilan dan waktunya.
+      </p>
+      <p id="delete-confirmation-copy" class="delete-confirmation-copy">
+        Hanya data pendaftaran yang dihapus. Kartu tetap terdaftar dan dapat diisi kembali.
+      </p>
+      <div class="delete-confirmation-actions">
+        <button id="cancel-delete-button" class="button button-quiet" type="button">Batal</button>
+        <button id="confirm-delete-button" class="button button-danger" type="button">Ya, Hapus</button>
+      </div>
+    </dialog>
+
+    <div id="print-area" class="print-area" aria-hidden="true"></div>
+
+    <footer>Data tersimpan di laptop ini. Aplikasi dapat digunakan tanpa internet.</footer>
+  </main>
+</body>
+</html>

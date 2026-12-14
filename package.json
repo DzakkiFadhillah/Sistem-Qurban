@@ -1,0 +1,35 @@
+{
+  "name": "sistem-qurban-alanwar",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Aplikasi lokal Sistem Qurban Masjid Jami' Al Anwar",
+  "main": "src\\server.js",
+  "scripts": {
+    "start": "node src\\server.js",
+    "pm2:start": "pm2 start ecosystem.config.js",
+    "pm2:stop": "pm2 stop ecosystem.config.js",
+    "pm2:restart": "pm2 restart ecosystem.config.js",
+    "pm2:status": "pm2 status",
+    "pm2:logs": "pm2 logs sistem-qurban-alanwar --lines 100",
+    "check": "node --check src\\server.js && node --check src\\session-store.js && node --check src\\auth.js && node --check src\\routes\\cards.js && node --check src\\routes\\registrations.js && node --check src\\routes\\management.js && node --check src\\routes\\reports.js && node --check src\\routes\\backups.js && node --check src\\db\\database.js && node --check public\\js\\app.js"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "exceljs": "^4.4.0",
+    "express": "^4.21.2",
+    "express-session": "^1.18.1",
+    "gsap": "^3.15.1",
+    "helmet": "^8.0.0",
+    "pdfkit": "^0.17.1",
+    "pm2": "^7.1.4",
+    "qrcode": "^1.5.4"
+  },
+  "overrides": {
+    "unzipper": "0.12.5",
+    "uuid": "11.1.1",
+    "glob": "15.0.3"
+  }
+}
