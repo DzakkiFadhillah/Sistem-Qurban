@@ -1,120 +1,220 @@
-# Sistem Qurban Masjid Jami' Al Anwar
+<!-- HEADER -->
 
-Aplikasi internal lokal untuk pencatatan kartu qurban. Aplikasi berjalan sepenuhnya tanpa internet dan menyimpan data pada laptop masjid.
+<div align="center">
 
-Logo masjid tersimpan lokal di `public/assets/LogoMasjid1.png` dan dipakai pada header serta kartu cetak.
+<img src="public/assets/LogoMasjid1.png" width="105" alt="Logo Masjid Jami' Al Anwar">
 
-Animasi antarmuka memakai GSAP dan ScrollTrigger dari file lokal di `public/vendor`. Tidak ada layanan animasi atau CDN yang memerlukan internet.
+# SISTEM QURBAN
+### MASJID JAMI' AL ANWAR
 
-Saat aplikasi dibuka, layar pembuka memakai gambar lokal `public/assets/loading-screen-alanwar.png`. Judul dirender sebagai teks dengan font serif lokal untuk menjaga ketajaman; di ponsel, susunan teks dan gambar menyesuaikan ukuran layar. Layar login memakai latar hijau tua dengan kartu yang mengikuti tema, serta placeholder nama dan kata sandi yang jelas.
+Aplikasi Pengelolaan Kartu dan Data Qurban
 
-Ikon matahari/bulan dan profil berada di sisi kanan header. Ikon tema mengganti mode terang/gelap dan menyimpan pilihan di browser. Menu profil menampilkan identitas panitia, menyediakan pilihan foto profil, halaman ganti kata sandi, dan tombol keluar. Foto profil dipotong menjadi avatar kecil dan hanya disimpan di penyimpanan browser pada laptop tersebut; foto bukan bagian dari database dan tidak ikut tercakup dalam backup.
+<br>
 
-Animasi pembuka, login, dashboard, dan efek parallax menggunakan GSAP lokal. Animasi menghormati pengaturan aksesibilitas reduced motion pada sistem.
+![Local Application](https://img.shields.io/badge/APP-LOCAL-244B36?style=flat-square)
+![Database](https://img.shields.io/badge/DATABASE-SQLITE-536B52?style=flat-square)
+![Platform](https://img.shields.io/badge/PLATFORM-WINDOWS-244B36?style=flat-square)
 
-## Persyaratan
+</div>
 
-- Windows 10 atau Windows 11
-- Node.js 22.13 LTS atau lebih baru
-- Browser Microsoft Edge atau Google Chrome
-- PM2 digunakan oleh aplikasi untuk menjaga server tetap hidup
+---
+
+## Tentang Aplikasi
+
+Sistem Qurban Masjid Jami' Al Anwar merupakan aplikasi internal untuk membantu panitia dalam mengelola kartu qurban, data penerima, data pengurban, hingga pembuatan laporan.
+
+Aplikasi berjalan sepenuhnya secara offline tanpa membutuhkan koneksi internet. Seluruh data tersimpan secara lokal pada laptop masjid menggunakan database SQLite.
+
+## Fitur Utama
+
+| Fitur | Keterangan |
+|:--|:--|
+| Cetak Kartu | Membuat kartu qurban dengan penomoran otomatis |
+| Scan & Daftar | Memindai kode kartu dan mencatat data penerima serta pengurban |
+| Manajemen Qurban | Mencari, memfilter, mengedit, dan mengelola data |
+| Dashboard | Menampilkan statistik kartu, uang potong, dan status pengambilan |
+| Backup & Restore | Melindungi dan memulihkan database |
+| Laporan | Mengunduh laporan dalam format PDF dan Excel |
+| Dark & Light Mode | Mengganti tema tampilan |
+| Manajemen Profil | Mengatur identitas dan foto profil panitia |
+
+## Antarmuka Aplikasi
+
+Aplikasi menggunakan desain responsif dengan kombinasi warna hijau tua dan putih.
+
+Beberapa komponen antarmuka yang tersedia:
+
+- Splash screen menggunakan aset gambar lokal.
+- Halaman login dengan latar hijau tua.
+- Header dengan identitas masjid dan menu profil.
+- Animasi GSAP dan ScrollTrigger.
+- Efek parallax pada elemen antarmuka.
+- Dukungan aksesibilitas `prefers-reduced-motion`.
+- Tampilan responsif untuk desktop dan perangkat mobile.
+
+Seluruh aset visual dan library animasi disimpan secara lokal. Tidak ada ketergantungan pada CDN maupun layanan eksternal.
+
+## Tech Stack
+
+| Teknologi | Penggunaan |
+|:--|:--|
+| JavaScript | Logika aplikasi |
+| HTML5 | Struktur halaman |
+| CSS3 | Styling dan responsivitas |
+| Node.js | Runtime aplikasi |
+| SQLite | Database lokal |
+| GSAP | Animasi antarmuka |
+| ScrollTrigger | Animasi berbasis scroll |
+| PM2 | Manajemen proses server |
+
+## Persyaratan Sistem
+
+| Komponen | Minimum |
+|:--|:--|
+| Operating System | Windows 10 / 11 |
+| Node.js | 22.13 LTS atau lebih baru |
+| Browser | Microsoft Edge / Google Chrome |
+| Process Manager | PM2 |
 
 ## Instalasi
 
-1. Buka folder aplikasi di VS Code atau PowerShell.
-2. Jalankan:
+**1. Buka folder proyek**
+
+Buka folder aplikasi melalui VS Code atau PowerShell.
+
+**2. Instal dependencies**
 
 ```powershell
 npm install
 ```
 
-3. Jalankan aplikasi sekali dengan:
+**3. Jalankan aplikasi**
 
 ```powershell
 start.bat
 ```
 
-Atau jalankan manual:
+Alternatif menggunakan PM2:
 
 ```powershell
 npm run pm2:start
 ```
 
-Buka `http://127.0.0.1:3000`.
+**4. Akses aplikasi**
 
-Pada pembukaan pertama, buat nama pengguna dan kata sandi panitia minimal 12 karakter.
+```text
+http://127.0.0.1:3000
+```
 
-## Menjalankan dan Menghentikan
+Pada penggunaan pertama, buat username dan password panitia dengan minimal 12 karakter.
 
-- Jalankan: `start.bat`
-- Jalankan melalui PM2: `npm run pm2:start`
-- Cek status: `npm run pm2:status`
-- Restart: `npm run pm2:restart`
-- Hentikan: `npm run pm2:stop`
-- Lihat log: `npm run pm2:logs`
+## Perintah Aplikasi
+
+| Perintah | Fungsi |
+|:--|:--|
+| `npm run pm2:start` | Menjalankan aplikasi |
+| `npm run pm2:status` | Memeriksa status aplikasi |
+| `npm run pm2:restart` | Restart aplikasi |
+| `npm run pm2:stop` | Menghentikan aplikasi |
+| `npm run pm2:logs` | Melihat log aplikasi |
+| `npm run check` | Memeriksa sintaks aplikasi |
 
 ## Alur Penggunaan
 
-1. **Cetak Kartu**: pilih jenis, tahun, dan jumlah kartu. Nomor dilanjutkan otomatis.
-2. **Scan & Daftar**: isi/scan kode kartu dan tahun, lalu isi data penerima dan nama pengurban.
-3. **Daftar Qurban**: cari kode/nama/telepon, filter data, edit, atau kosongkan kartu.
-4. **Dashboard**: lihat jumlah kartu, total uang potong, status pengambilan, dan syarat qurban.
-5. **Backup**: buat backup manual atau pulihkan backup yang tersedia.
+1. **Cetak Kartu** — Tentukan jenis, tahun, dan jumlah kartu. Nomor kartu dilanjutkan otomatis.
+2. **Scan & Daftar** — Scan atau masukkan kode kartu dan tahun, kemudian lengkapi data penerima serta pengurban.
+3. **Daftar Qurban** — Cari data berdasarkan kode, nama, atau nomor telepon. Data juga dapat diedit dan difilter.
+4. **Dashboard** — Pantau jumlah kartu, total uang potong, status pengambilan, dan syarat qurban.
+5. **Backup** — Buat cadangan database atau pulihkan data sebelumnya.
 
-QR kartu hanya berisi kode. Pilih atau masukkan tahun saat memindai karena kombinasi kode dan tahun unik.
+> QR Code hanya menyimpan kode kartu. Tahun harus dipilih atau dimasukkan saat pemindaian karena kombinasi kode dan tahun menjadi identitas unik.
 
-## Backup Otomatis
+## Backup & Restore
 
-- Sistem membuat backup otomatis setiap 30 menit.
-- File disimpan di folder `backups`.
-- Backup otomatis dan manual lebih lama dari 30 hari dibersihkan otomatis.
-- Backup manual dapat dibuat dari menu **Backup**.
+### Backup Otomatis
 
-## Memulihkan Data
+- Backup dibuat otomatis setiap 30 menit.
+- File tersimpan di folder `backups`.
+- Backup otomatis dan manual yang berusia lebih dari 30 hari dibersihkan secara otomatis.
+- Backup manual dapat dibuat melalui menu Backup.
 
-1. Buka menu **Backup**.
-2. Pilih file backup pada daftar.
-3. Klik **Pulihkan** dan setujui konfirmasi.
-4. Sistem menyimpan database saat ini sebagai backup pengaman dengan nama `backup-manual-pre-restore-*.sqlite`.
-5. Sistem restart dan memakai database dari file yang dipilih.
-6. Jika aplikasi tidak otomatis terbuka, buka `http://127.0.0.1:3000`.
+### Pemulihan Database
 
-Pemulihan manual alternatif:
+1. Buka menu Backup.
+2. Pilih file backup yang tersedia.
+3. Klik Pulihkan dan setujui konfirmasi.
+4. Sistem membuat backup pengaman database saat ini dengan nama `backup-manual-pre-restore-*.sqlite`.
+5. Aplikasi melakukan restart dan menggunakan database yang dipilih.
+6. Jika browser tidak terbuka otomatis, akses kembali `http://127.0.0.1:3000`.
 
-1. Hentikan aplikasi dengan `npm run pm2:stop`.
-2. Salin backup `.sqlite` yang dipilih ke `data/qurban.sqlite` sebagai pengganti database lama.
-3. Pindahkan atau salin juga `data/qurban.sqlite-wal` lama jika masih ada; aplikasi akan membuat ulang WAL saat dijalankan.
-4. Jalankan `npm run pm2:start`.
+**Pemulihan manual melalui PowerShell:**
+
+```powershell
+npm run pm2:stop
+```
+
+Salin file backup `.sqlite` ke:
+
+```text
+data/qurban.sqlite
+```
+
+Jika masih ada file `data/qurban.sqlite-wal` lama, pindahkan atau salin terlebih dahulu agar tidak tercampur dengan database hasil pemulihan.
+
+Kemudian jalankan kembali:
+
+```powershell
+npm run pm2:start
+```
 
 ## Struktur Data
 
-- `data/qurban.sqlite`: database aktif.
-- `data/qurban.sqlite-wal` dan `data/qurban.sqlite-shm`: file WAL SQLite saat aplikasi berjalan.
-- `data/session-secret`: kunci sesi.
-- `backups`: file backup.
-- `src/content/syarat-qurban.json`: syarat qurban yang dapat diedit.
+| Lokasi | Keterangan |
+|:--|:--|
+| `data/qurban.sqlite` | Database utama |
+| `data/qurban.sqlite-wal` | Write-Ahead Log SQLite |
+| `data/qurban.sqlite-shm` | Shared Memory SQLite |
+| `data/session-secret` | Kunci sesi aplikasi |
+| `backups/` | Penyimpanan file backup |
+| `src/content/syarat-qurban.json` | Konfigurasi syarat qurban |
 
-Jangan menghapus atau menyalin file database saat aplikasi aktif. Gunakan fitur backup/pemulihan atau hentikan PM2 terlebih dahulu.
+> **Penting:** Jangan menghapus atau menyalin database ketika aplikasi sedang berjalan. Gunakan fitur Backup & Restore atau hentikan PM2 terlebih dahulu.
 
 ## Laporan
 
-Pada **Daftar Qurban**, gunakan filter lalu klik:
+Pada halaman Daftar Qurban, gunakan filter sesuai kebutuhan sebelum mengunduh laporan.
 
-- **Unduh PDF** untuk laporan A4 landscape.
-- **Unduh Excel** untuk spreadsheet `.xlsx`.
+| Format | Keterangan |
+|:--|:--|
+| PDF | Laporan ukuran A4 Landscape |
+| Excel | Spreadsheet `.xlsx` |
 
-Nomor telepon disimpan sebagai teks, nama sapi ditampilkan berurutan ke bawah, dan laporan memuat total di bagian bawah.
+Laporan dilengkapi total data pada bagian bawah, nomor telepon yang dipertahankan sebagai teks, serta nama sapi yang ditampilkan secara berurutan ke bawah.
 
 ## Pemeliharaan
 
-Periksa sintaks aplikasi:
+Memeriksa sintaks aplikasi:
 
 ```powershell
 npm run check
 ```
 
-Periksa status proses:
+Memeriksa status server:
 
 ```powershell
 npm run pm2:status
 ```
+
+---
+
+<div align="center">
+
+<img src="public/assets/LogoMasjid1.png" width="55" alt="Logo Masjid">
+
+**MASJID JAMI' AL ANWAR**
+
+Sistem Informasi Pengelolaan Qurban
+
+<sub>Local Application · Offline Database · Windows</sub>
+
+</div>
